@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#193d32">
+  <meta name="description" content="Final Cut Decorating website template. Replace this description before publishing.">
+  <title>Final Cut Decorating | Painting &amp; Decorating</title>
+  <style>
+    /* BRAND: change these colours to match your final brand pack. */
+    :root{--cream:#ffeedc;--green:#193d32;--rust:#193d32;--paper:#fff8ef;--ink:#193d32;--line:#193d3250;--serif:Georgia,'Times New Roman',serif;--sans:Arial,Helvetica,sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.65 var(--sans)}a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid #427360;outline-offset:5px}img{display:block;width:100%;height:100%;object-fit:cover}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.08}h1,h2{font-family:var(--serif);font-weight:normal}h2{font-size:clamp(2.5rem,5.8vw,4.35rem);letter-spacing:-.045em}h3{font-size:1.32rem;letter-spacing:-.02em}p{max-width:62ch}section{padding:88px 0}.wrap{width:min(1120px,calc(100% - 48px));margin-inline:auto}.eyebrow{font-size:.71rem;font-weight:700;text-transform:uppercase;letter-spacing:.2em;line-height:1.5}.muted{color:#486054}.button{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:50px;padding:12px 24px;border:1px solid transparent;font-size:.82rem;letter-spacing:.065em;text-decoration:none;font-weight:700;transition:background .18s,color .18s;line-height:1.35}.button.primary{background:var(--rust);color:var(--paper)}.button.primary:hover{background:#295044}.button.light{background:var(--cream);color:var(--green)}.button.light:hover{background:#fff8ef}.button.outline{border-color:currentColor}.button.outline:hover{background:var(--cream);color:var(--green)}.button[aria-disabled=true]{opacity:.7;cursor:not-allowed}.skip{position:absolute;top:-100px;left:12px;background:white;color:black;padding:8px;z-index:10}.skip:focus{top:12px}
+    header{background:var(--green);color:var(--cream);border-bottom:1px solid #ffffff35}.header-inner{display:flex;align-items:center;justify-content:space-between;min-height:84px;gap:24px}.brand{display:flex;gap:11px;align-items:center;text-decoration:none;line-height:1}.brand svg{width:36px;height:45px;flex-shrink:0}.brand-name{font-family:var(--serif);font-size:1.6rem;letter-spacing:-.04em;display:block}.brand-small{display:block;font-size:.61rem;letter-spacing:.23em;margin-top:7px;font-weight:bold;text-transform:uppercase}.nav{display:flex;align-items:center;gap:28px}.nav a{font-size:.78rem;text-decoration:none;font-weight:bold;letter-spacing:.04em}.nav a:hover{text-decoration:underline;text-underline-offset:5px}.nav .nav-cta{border:1px solid #ffeedc99;padding:9px 16px}
+    .hero{background:var(--green);color:var(--cream);padding:56px 0 70px}.hero-frame{position:relative;border:1px solid #ffeedc66;padding:clamp(30px,5.5vw,72px);display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:40px;min-height:480px}.hero-frame:before,.hero-frame:after{content:'';position:absolute;inset:7px;border:1px solid #ffeedc26;pointer-events:none}.hero-frame:after{inset:0;border:0;background:linear-gradient(var(--cream),var(--cream)) top left/18px 2px no-repeat,linear-gradient(var(--cream),var(--cream)) top left/2px 18px no-repeat,linear-gradient(var(--cream),var(--cream)) bottom right/18px 2px no-repeat,linear-gradient(var(--cream),var(--cream)) bottom right/2px 18px no-repeat}.hero h1{font-size:clamp(3.4rem,7.6vw,6.7rem);letter-spacing:-.065em;line-height:.94;margin:22px 0 24px}.hero h1 em{font-weight:normal;color:#ffeedc}.hero-copy>p:not(.eyebrow){color:#ffeedcda;font-size:1.04rem;max-width:42ch}.hero .button{margin-top:30px}.hero-art{align-self:center;max-width:320px;width:100%;margin:auto;display:grid;place-items:center;text-align:center;gap:15px}.hero-art svg{width:100%;max-width:275px;height:auto}.art-caption{display:flex;align-items:center;gap:10px;font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}.art-caption:before,.art-caption:after{content:'';height:1px;width:26px;background:currentColor;opacity:.55}.strip{border-bottom:1px solid var(--line);padding:19px 0}.strip-inner{display:flex;justify-content:center;gap:clamp(14px,5vw,65px);align-items:center;flex-wrap:wrap}.strip span{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700}.strip .star{font-size:.9rem;color:var(--rust)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:34px;margin-bottom:38px}.section-head .eyebrow{color:var(--rust);margin-bottom:13px}.section-head>p{max-width:38ch;color:#486054}.services-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.service{padding:32px 25px 36px 0}.service+.service{border-left:1px solid var(--line);padding-left:25px}.service svg{width:43px;height:43px;margin-bottom:20px;color:var(--rust)}.service h3{margin-bottom:12px}.service p{font-size:.94rem;color:#486054}.about{background:#ffeedc;border-block:1px solid var(--line)}.about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,8vw,105px);align-items:center}.about-card{background:var(--rust);color:var(--cream);padding:36px 24px;min-height:275px;display:grid;align-content:center;justify-items:center;text-align:center;border:1px solid var(--rust);outline:1px solid #ffeedc8c;outline-offset:-9px}.about-card .eyebrow{margin-bottom:15px}.about-card strong{font:normal clamp(2.5rem,5vw,4rem)/1 var(--serif);letter-spacing:-.05em}.about-card span:last-child{margin-top:17px;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase}.about-copy .eyebrow{color:var(--rust);margin-bottom:13px}.about-copy h2{margin-bottom:20px}.about-copy p+p{margin-top:13px}.work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.work-item{margin:0}.work-photo{aspect-ratio:4/3;position:relative;overflow:hidden;border:1px solid #263a3633;display:grid;place-items:center}.work-photo svg{width:100%;height:100%}.work-photo .photo-label{position:absolute;bottom:12px;left:12px;background:var(--paper);color:var(--green);padding:4px 9px;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em}.work-item figcaption{padding:13px 0;font-weight:700;font-size:.87rem}.work-note{font-size:.81rem;color:#486054;margin-top:16px}.contact{background:var(--green);color:var(--cream);text-align:center}.contact .wrap{border:1px solid #ffeedc66;padding:52px 25px}.contact .eyebrow{color:#ffeedc;margin-bottom:15px}.contact h2{margin-bottom:18px}.contact p{margin:0 auto;color:#ffeedcda}.contact-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}.contact-details{margin-top:24px;font-size:.85rem;display:flex;gap:12px 24px;justify-content:center;flex-wrap:wrap}.contact-details:empty{display:none}.contact-details a{text-underline-offset:3px}.setup-note{font-size:.8rem;margin-top:20px!important;color:#ffeedcbd!important}footer{background:var(--green);color:var(--cream);border-top:1px solid #ffeedc35;padding:22px 0}.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:.75rem}.footer-inner a{text-underline-offset:4px}
+    @media(max-width:760px){section{padding:58px 0}.wrap{width:calc(100% - 34px)}.header-inner{min-height:76px;gap:10px}.nav{gap:12px}.nav a:not(.nav-cta){display:none}.nav .nav-cta{padding:8px 11px;font-size:.7rem}.brand-name{font-size:1.36rem}.brand svg{width:29px;height:39px}.brand-small{font-size:.54rem}.hero{padding:23px 0 35px}.hero-frame{grid-template-columns:1fr;gap:28px;padding:35px 23px}.hero h1{font-size:clamp(3.15rem,11vw,5.2rem)}.hero-art{max-width:175px}.hero-art svg{max-width:145px}.art-caption{font-size:.55rem}.strip-inner{gap:9px 15px}.strip span{font-size:.6rem}.section-head{display:block;margin-bottom:25px}.section-head>p{margin-top:16px}.services-grid{grid-template-columns:1fr}.service,.service+.service{padding:25px 0;border-left:0}.service+.service{border-top:1px solid var(--line)}.service svg{margin-bottom:12px}.about-grid{grid-template-columns:1fr;gap:28px}.about-card{min-height:220px;order:2}.work-grid{grid-template-columns:1fr;gap:15px}.work-photo{aspect-ratio:16/10}.contact .wrap{padding:38px 18px}.contact-actions .button{width:100%;max-width:310px}.footer-inner{flex-wrap:wrap}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+    /* Cream-first, two-colour brand treatment. */
+    header,.hero{background:var(--cream);color:var(--green)}
+    header{border-bottom:1px solid var(--line)}
+    .nav .nav-cta{border-color:var(--green)}
+    .hero-frame{border-color:var(--green)}
+    .hero-frame:before{border-color:var(--line)}
+    .hero-frame:after{background:linear-gradient(var(--green),var(--green)) top left/18px 2px no-repeat,linear-gradient(var(--green),var(--green)) top left/2px 18px no-repeat,linear-gradient(var(--green),var(--green)) bottom right/18px 2px no-repeat,linear-gradient(var(--green),var(--green)) bottom right/2px 18px no-repeat}
+    .hero h1 em,.hero-copy>p:not(.eyebrow){color:var(--green)}
+    .hero .button.light{background:var(--green);color:var(--cream)}
+    .hero .button.light:hover{background:#295044}
+    .about-card{background:var(--green);color:var(--cream)}
+    .work-photo{background:#193d320d!important;border:1px dashed var(--green);color:var(--green);display:grid;place-items:center}
+    .work-photo .photo-label{position:static;background:none;color:var(--green);font-size:.75rem;letter-spacing:.12em}
+    .contact .eyebrow{color:var(--cream)}
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Final Cut Decorating home">
+      <!-- Built-in vector logo. Replace with your own logo if you like. -->
+      <svg viewBox="0 0 60 76" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M8 22H52V42H8zM8 42H52L38 52H22zM24 52H36V68L30 74L24 68zM8 14L50 2L53 12L11 24zM19 11L27 17M32 7L40 13M20 25V37M30 25V37M40 25V37"/></svg>
+      <span><span class="brand-name">Final Cut</span><span class="brand-small">Decorating</span></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation"><a href="#services">Services</a><a href="#about">About</a><a href="#work">Portfolio</a><a class="nav-cta" href="#contact">Contact</a></nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-frame">
+      <div class="hero-copy">
+        <p class="eyebrow">[Business tagline or location] <span data-area></span></p>
+        <h1>Your main<br><em>headline here.</em></h1>
+        <p>[A short introduction to the business and the work you do. Add one or two sentences here.]</p>
+        <a class="button light" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 270 280" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><circle cx="135" cy="137" r="108" opacity=".46" stroke-dasharray="2 7"/><circle cx="135" cy="137" r="99" opacity=".6"/><path d="M135 9V23M128 16H142M135 251V265M128 258H142M7 137H21M14 130V144M249 137H263M256 130V144"/><g stroke-width="4"><path d="M79 100H191V154H79zM79 154H191L153 176H117zM120 176H150V214L135 229L120 214zM79 79L183 49L190 73L86 103zM104 72L124 92M133 64L153 84M162 55L182 75M106 110V142M126 110V142M145 110V142M164 110V142"/></g><path d="M62 173L51 184M208 173L219 184M55 83L46 77M216 83L225 77" opacity=".8"/></svg>
+        <span class="art-caption">[Tagline here]</span>
+      </div>
+    </div>
+  </section>
+  <div class="strip"><div class="wrap strip-inner"><span>Key point one</span><span class="star" aria-hidden="true">✦</span><span>Key point two</span><span class="star" aria-hidden="true">✦</span><span>Key point three</span></div></div>
+  <!-- EDIT SERVICES: remove or amend any service you do not offer. -->
+  <section id="services"><div class="wrap">
+    <div class="section-head"><div><p class="eyebrow">01 / The services</p><h2>Our services.</h2></div><p>[A brief introduction to your services.]</p></div>
+    <div class="services-grid">
+      <article class="service"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="31" height="13" rx="2"/><path d="M36 10H42V23H23V29M20 29H26V43H20z"/></svg><h3>Service one</h3><p>[A short description of your first service.]</p></article>
+      <article class="service"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H37V43H9zM14 10H32V23H14zM14 28H32V38H14zM34 25H36"/></svg><h3>Service two</h3><p>[A short description of your second service.]</p></article>
+      <article class="service"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 8H37V32C37 37 34 40 29 40H14C10 40 7 37 7 33zM37 8C44 8 44 16 37 16M7 32H30C25 32 25 40 29 40M13 13L30 28M13 22L23 31M23 13L31 20"/></svg><h3>Service three</h3><p>[A short description of your third service.]</p></article>
+    </div>
+  </div></section>
+  <section class="about" id="about"><div class="wrap about-grid">
+    <div class="about-card"><span class="eyebrow">[Small heading]</span><strong>Your tagline<br>goes here.</strong><span>[Supporting text]</span></div>
+    <div class="about-copy"><p class="eyebrow">02 / About</p><h2>About the business.</h2><p>[Introduce yourself and your business here. Include your background, experience and the areas you cover.]</p><p>[Add a second paragraph about your approach to the work.]</p></div>
+  </div></section>
+  <!-- EDIT GALLERY: replace each .work-photo block with an image, for example
+       <div class="work-photo"><img src="images/project-1.jpg" alt="Describe the actual finished room" loading="lazy"></div>
+       Then change the captions and remove the .work-note paragraph. -->
+  <section id="work"><div class="wrap">
+    <div class="section-head"><div><p class="eyebrow">03 / The portfolio</p><h2>Recent work.</h2></div><p>[Introduce your portfolio or recent projects here.]</p></div>
+    <div class="work-grid">
+      <figure class="work-item"><div class="work-photo"><span class="photo-label">[Image placeholder]</span></div><figcaption>[Project one]</figcaption></figure>
+      <figure class="work-item"><div class="work-photo"><span class="photo-label">[Image placeholder]</span></div><figcaption>[Project two]</figcaption></figure>
+      <figure class="work-item"><div class="work-photo"><span class="photo-label">[Image placeholder]</span></div><figcaption>[Project three]</figcaption></figure>
+    </div>
+    <p class="work-note">[Replace these placeholders with your project photographs.]</p>
+  </div></section>
+  <section class="contact" id="contact"><div class="wrap"><p class="eyebrow">04 / Get in touch</p><h2>Get in touch.</h2><p>[Add a short message inviting customers to contact you here.]</p><div class="contact-actions" id="contact-actions" hidden></div><div class="contact-details" id="contact-details"></div><p class="setup-note" id="setup-note">[Phone number] · [Email address] · [Social media]</p></div></section>
+</main>
+<footer><div class="wrap footer-inner"><span>© <span id="year">2026</span> Final Cut Decorating</span><a href="#top">Back to top ↑</a></div></footer>
+<script>
+  // ==========================================================
+  // EDIT THESE FOUR VALUES BEFORE PUBLISHING. Leave unused blank.
+  // Phone: use +44 followed by the number without its initial 0.
+  // Instagram: paste the full https://www.instagram.com/... URL.
+  // ==========================================================
+  const BUSINESS = {
+    phone: '',
+    email: '',
+    instagram: '',
+    area: ''
+  };
+  const actions = document.getElementById('contact-actions');
+  const details = document.getElementById('contact-details');
+  function addLink(parent, label, href, className){const link=document.createElement('a');link.textContent=label;link.href=href;if(className)link.className=className;parent.appendChild(link);}
+  if(BUSINESS.phone.trim()){
+    const number=BUSINESS.phone.replace(/[^+\d]/g,'');
+    addLink(actions,'Call for a quote','tel:'+number,'button light');
+    addLink(actions,'WhatsApp','https://wa.me/'+number.replace(/^\+/,''),'button outline');
+    addLink(details,BUSINESS.phone,'tel:'+number);
+  }
+  if(BUSINESS.email.trim()){
+    addLink(actions,'Email for a quote','mailto:'+BUSINESS.email+'?subject='+encodeURIComponent('Decorating quote enquiry'),BUSINESS.phone?'button outline':'button light');
+    addLink(details,BUSINESS.email,'mailto:'+BUSINESS.email);
+  }
+  if(BUSINESS.instagram.trim() && /^https:\/\//i.test(BUSINESS.instagram))addLink(actions,'Instagram',BUSINESS.instagram,'button outline');
+  actions.hidden=!actions.children.length;
+  if(actions.children.length)document.getElementById('setup-note').hidden=true;
+  if(BUSINESS.area.trim())document.querySelectorAll('[data-area]').forEach(el=>el.textContent=' / '+BUSINESS.area);
+  document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>

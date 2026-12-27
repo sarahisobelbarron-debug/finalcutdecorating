@@ -1,293 +1,148 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#116F59">
-  <meta name="description" content="Final Cut Decorating website template. Replace this description before publishing.">
-  <title>Final Cut Decorating | Painting &amp; Decorating</title>
-  <!-- Brand fonts. The site uses system fallbacks if Google Fonts cannot load. -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Oleo+Script:wght@400;700&amp;family=Oswald:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <style>
-    /* BRAND SETTINGS */
-    :root {
-      --cream: #FFEEDC;
-      --green: #116F59;
-      --paint: #116F59; /* Interactive paint colour; brand green stays fixed. */
-      --script: 'Oleo Script', Georgia, serif;
-      --display: 'Oswald', 'Arial Narrow', Arial, sans-serif;
-      --body: Arial, Helvetica, sans-serif;
-      --line: rgba(17,111,89,.32);
-      --light-line: rgba(255,238,220,.45);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--cream); color: var(--green); font: 16px/1.65 var(--body); }
-    a { color: inherit; }
-    a:focus-visible { outline: 3px solid currentColor; outline-offset: 5px; }
-    [hidden] { display: none !important; }
-    h1,h2,h3,p { margin: 0; }
-    h1,h2 { font-family: var(--script); font-weight: 400; line-height: 1.08; }
-    h2 { font-size: clamp(2.7rem, 5.7vw, 4.5rem); }
-    h3 { font: 500 1.5rem/1.2 var(--display); }
-    p { max-width: 62ch; }
-    section { padding: 82px 0; }
-    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
-    .eyebrow { font: 500 .85rem/1.5 var(--display); text-transform: uppercase; letter-spacing: .17em; }
-    .button { display: inline-flex; align-items: center; justify-content: center; gap: 18px; min-height: 48px; padding: 12px 24px; border: 1px solid transparent; font: 500 .95rem/1.3 var(--display); text-transform: uppercase; letter-spacing: .07em; text-decoration: none; transition: background .18s, color .18s; }
-    .button.light { background: var(--cream); color: var(--green); }
-    .button.light:hover { background: var(--green); color: var(--cream); border-color: var(--cream); }
-    .button.outline { border-color: currentColor; }
-    .button.outline:hover { background: var(--cream); color: var(--green); }
-    .skip { position: absolute; top: -100px; left: 12px; background: var(--cream); color: var(--green); padding: 8px; z-index: 10; }
-    .skip:focus { top: 12px; }
-
-    /* HEADER: logo.png must be in the same GitHub folder as index.html */
-    header { background: var(--paint); color: var(--cream); border-bottom: 1px solid var(--light-line); }
-    .header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 116px; gap: 28px; padding-block: 17px; }
-    .brand { display: block; width: 230px; max-width: 48%; text-decoration: none; line-height: 1; flex-shrink: 0; }
-    .brand img { display: block; width: 100%; height: auto; max-height: 105px; object-fit: contain; object-position: left center; }
-    .brand-name { display: block; font: 400 2.4rem/1 var(--script); }
-    .brand-small { display: block; font: 500 .84rem/1.4 var(--display); text-transform: uppercase; letter-spacing: .22em; }
-    .nav { display: flex; align-items: center; gap: 27px; }
-    .nav a { font: 500 .9rem/1.3 var(--display); text-transform: uppercase; letter-spacing: .065em; text-decoration: none; }
-    .nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
-    .nav .nav-cta { border: 1px solid var(--cream); padding: 10px 17px; }
-
-    /* HERO: full-width green, cream type and an editable photograph space */
-    .hero { background: var(--paint); color: var(--cream); padding: 48px 0 68px; }
-    .hero-frame { border: 1px solid var(--light-line); padding: clamp(28px, 5.5vw, 66px); display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 45px; min-height: 440px; }
-    .hero h1 { font-size: clamp(3.2rem, 7vw, 6rem); margin: 20px 0 23px; }
-    .hero h1 em { font-style: normal; }
-    .hero-copy > p:not(.eyebrow) { max-width: 44ch; }
-    .hero .button { margin-top: 28px; }
-    .hero-art { width: 100%; display: grid; gap: 13px; text-align: center; }
-    .hero-photo { aspect-ratio: 4/3; border: 1px solid var(--cream); display: grid; place-items: center; background: rgba(255,238,220,.07); outline: 1px solid var(--light-line); outline-offset: -8px; overflow: hidden; }
-    .hero-photo img, .work-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    .photo-label, .art-caption { font: 400 .8rem/1.4 var(--display); text-transform: uppercase; letter-spacing: .12em; }
-    .strip { border-bottom: 1px solid var(--line); padding: 17px 0; }
-    .strip-inner { display: flex; justify-content: center; gap: clamp(10px, 5vw, 65px); align-items: center; flex-wrap: wrap; }
-    .strip span { font: 500 .85rem/1.4 var(--display); letter-spacing: .12em; text-transform: uppercase; }
-
-    /* CREAM SERVICES */
-    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 38px; }
-    .section-head .eyebrow { margin-bottom: 12px; }
-    .section-head > p { max-width: 38ch; }
-    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-block: 1px solid var(--line); }
-    .service { padding: 30px 25px 34px 0; }
-    .service + .service { border-left: 1px solid var(--line); padding-left: 25px; }
-    .service svg { width: 44px; height: 44px; margin-bottom: 16px; }
-    .service h3 { margin-bottom: 10px; }
-    .service p { font-size: .94rem; }
-
-    /* GREEN ABOUT SECTION */
-    .about { background: var(--paint); color: var(--cream); }
-    .about-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(28px, 7vw, 90px); align-items: center; }
-    .about-card { border: 1px solid var(--cream); outline: 1px solid var(--light-line); outline-offset: -8px; padding: 35px 20px; min-height: 275px; display: grid; align-content: center; justify-items: center; text-align: center; }
-    .about-card .eyebrow { margin-bottom: 15px; }
-    .about-card strong { font: 400 clamp(2.5rem, 4.8vw, 3.8rem)/1.08 var(--script); }
-    .about-card span:last-child { margin-top: 17px; font: 400 .8rem/1.4 var(--display); letter-spacing: .13em; text-transform: uppercase; }
-    .about-copy .eyebrow { margin-bottom: 12px; }
-    .about-copy h2 { margin-bottom: 20px; }
-    .about-copy p + p { margin-top: 13px; }
-
-    /* CREAM PORTFOLIO */
-    .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
-    .work-item { margin: 0; }
-    .work-photo { aspect-ratio: 4/3; overflow: hidden; border: 1px dashed var(--green); background: rgba(17,111,89,.06); display: grid; place-items: center; }
-    .work-item figcaption { padding: 13px 0; font: 500 1.1rem/1.4 var(--display); }
-    .work-note { font-size: .82rem; margin-top: 14px; }
-
-    /* GREEN CONTACT AND FOOTER */
-    .contact { background: var(--paint); color: var(--cream); text-align: center; }
-    .contact .wrap { border: 1px solid var(--light-line); padding: 50px 25px; }
-    .contact .eyebrow { margin-bottom: 12px; }
-    .contact h2 { margin-bottom: 18px; }
-    .contact p { margin-inline: auto; }
-    .contact-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
-    .contact-details { margin-top: 24px; font-size: .9rem; display: flex; gap: 12px 24px; justify-content: center; flex-wrap: wrap; }
-    .contact-details:empty { display: none; }
-    .contact-details a { text-underline-offset: 3px; }
-    .setup-note { font-size: .85rem; margin-top: 20px !important; }
-    footer { background: var(--paint); color: var(--cream); border-top: 1px solid var(--light-line); padding: 22px 0; }
-    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 15px; font: 400 .85rem/1.4 var(--display); }
-    .footer-inner a { text-underline-offset: 4px; }
-
-    /* INTERACTIVE PAINTBRUSH */
-    header, .hero, .about, .contact, footer { transition: background-color .55s ease; }
-    .hero .button.light, .contact .button.light { color: var(--paint); }
-    .hero .button.light:hover, .contact .button.light:hover { background: var(--paint); color: var(--cream); }
-    .contact .button.outline:hover { color: var(--paint); }
-    .paint-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 22px; }
-    .paint-trigger { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; border: 1px solid currentColor; background: transparent; color: inherit; padding: 9px 14px; cursor: pointer; font: 500 .86rem/1.25 var(--display); letter-spacing: .04em; text-transform: uppercase; }
-    .paint-trigger:hover { background: var(--cream); color: var(--paint); }
-    .paint-trigger:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
-    .paint-trigger svg { width: 29px; height: 29px; flex-shrink: 0; transform: rotate(-12deg); transition: transform .2s; }
-    .paint-trigger:hover svg { transform: rotate(8deg); }
-    .paint-trigger:active svg { transform: rotate(-28deg); }
-    .paint-current { display: inline-flex; gap: 7px; align-items: center; font: 400 .8rem/1.4 var(--display); }
-    .paint-chip { width: 15px; height: 15px; border: 1px solid var(--cream); border-radius: 50%; background: var(--paint); flex-shrink: 0; }
-    .paint-reset { background: transparent; border: 0; color: inherit; padding: 7px 0; cursor: pointer; font: inherit; font-size: .78rem; text-decoration: underline; text-underline-offset: 3px; }
-    .paint-reset:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-
-    /* MOBILE */
-    @media (max-width: 760px) {
-      section { padding: 52px 0; }
-      .wrap { width: calc(100% - 34px); }
-      .header-inner { min-height: 95px; gap: 12px; }
-      .brand { width: 180px; max-width: 57%; }
-      .brand img { max-height: 83px; }
-      .brand-name { font-size: 1.8rem; }
-      .brand-small { font-size: .7rem; }
-      .nav { gap: 10px; }
-      .nav a:not(.nav-cta) { display: none; }
-      .nav .nav-cta { padding: 9px 11px; font-size: .8rem; }
-      .hero { padding: 24px 0 35px; }
-      .hero-frame { grid-template-columns: 1fr; gap: 28px; padding: 28px 22px; }
-      .hero h1 { font-size: clamp(2.8rem, 10.5vw, 4.8rem); }
-      .hero-art { max-width: 440px; margin: auto; }
-      .strip-inner { gap: 9px 12px; }
-      .strip span { font-size: .71rem; }
-      .section-head { display: block; margin-bottom: 25px; }
-      .section-head > p { margin-top: 14px; }
-      .services-grid { grid-template-columns: 1fr; }
-      .service, .service + .service { padding: 24px 0; border-left: 0; }
-      .service + .service { border-top: 1px solid var(--line); }
-      .service svg { margin-bottom: 10px; }
-      .about-grid { grid-template-columns: 1fr; gap: 28px; }
-      .about-card { min-height: 210px; order: 2; }
-      .work-grid { grid-template-columns: 1fr; gap: 15px; }
-      .work-photo { aspect-ratio: 16/10; }
-      .contact .wrap { padding: 35px 18px; }
-      .contact-actions .button { width: 100%; max-width: 310px; }
-      .footer-inner { flex-wrap: wrap; }
-    }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#116F59">
+<meta name="description" content="Final Cut Decorating. North East based painter and decorator, with over 10 years' experience in interior and exterior decorating.">
+<title>Final Cut Decorating | North East Painter &amp; Decorator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oleo+Script:wght@400;700&amp;family=Oswald:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FFEEDC;--green:#116F59;--paint:#116F59;--script:'Oleo Script',Georgia,serif;--display:'Oswald','Arial Narrow',Arial,sans-serif;--body:Arial,Helvetica,sans-serif;--line:rgba(17,111,89,.35);--light-line:rgba(255,238,220,.45);--header-height:78px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-height) + 16px)}body{margin:0;background:var(--cream);color:var(--green);font:16px/1.65 var(--body)}[hidden]{display:none!important}a{color:inherit}button,input{font:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid currentColor;outline-offset:4px}h1,h2,h3,p,figure{margin:0}h1,h2{font:400 1rem/1.08 var(--script)}h2{font-size:clamp(2.8rem,6vw,4.8rem)}h3{font:500 1.6rem/1.2 var(--display)}p{max-width:65ch}section{padding:76px 0}.wrap{width:min(1140px,calc(100% - 48px));margin-inline:auto}.eyebrow{font:500 .85rem/1.5 var(--display);letter-spacing:.15em;text-transform:uppercase}.painted{background:var(--paint);color:var(--cream);transition:background-color .55s ease}.button{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:46px;padding:10px 19px;border:1px solid currentColor;font:500 .95rem/1.35 var(--display);letter-spacing:.07em;text-transform:uppercase;text-decoration:none;background:transparent;color:inherit;transition:background-color .2s,color .2s}.button.light{background:var(--cream);color:var(--paint);border-color:var(--cream)}.button.light:hover{background:transparent;color:var(--cream)}.button.outline:hover{background:var(--cream);color:var(--paint)}.skip{position:absolute;top:-100px;left:12px;padding:8px;background:var(--cream);color:var(--green);z-index:100}.skip:focus{top:8px}
+/* Sticky header. Keep logo.png in the same folder as this file. */
+header{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--light-line)}.header-inner{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding-block:10px}.brand{width:150px;max-width:43%;display:block;text-decoration:none;line-height:1}.brand img{display:block;width:100%;height:56px;object-fit:contain;object-position:left center}.fallback-logo{display:block;text-align:center}.fallback-logo strong{display:block;font:400 2.4rem/1 var(--script)}.fallback-logo small{display:block;font:500 .8rem/1.5 var(--display);letter-spacing:.2em;text-transform:uppercase}.brand .fallback-logo{text-align:left}.brand .fallback-logo strong{font-size:1.6rem}.brand .fallback-logo small{font-size:.65rem}.nav{display:flex;align-items:center;gap:24px}.nav>a:not(.button){font:500 .9rem/1.3 var(--display);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}.nav>a:not(.button):hover{text-decoration:underline;text-underline-offset:5px}
+/* Main title is the actual logo, rather than a second written headline. */
+.hero{padding:42px 0 54px}.hero-frame{border:1px solid var(--light-line);padding:clamp(25px,4.8vw,55px);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(30px,5vw,64px)}.hero-copy{text-align:center;display:flex;flex-direction:column;align-items:center}.hero-logo{margin:20px 0 26px;width:min(100%,440px)}.hero-logo img{display:block;width:100%;max-height:275px;object-fit:contain}.hero-logo .fallback-logo strong{font-size:clamp(3rem,7vw,6rem)}.hero-logo .fallback-logo small{font-size:clamp(.9rem,2.3vw,1.5rem)}.hero-copy>p:not(.eyebrow){max-width:46ch}.hero-copy>.button{margin-top:22px}.hero-art{width:100%;text-align:center}.film-frame{aspect-ratio:16/10;display:grid;place-items:center;position:relative;border:1px solid var(--cream);outline:1px solid var(--light-line);outline-offset:-8px;background:rgba(0,0,0,.10);overflow:hidden}.film-frame video{display:block;width:100%;height:100%;object-fit:contain;background:#101914;position:absolute;inset:0}.film-placeholder{display:grid;justify-items:center;gap:12px;padding:25px}.film-placeholder svg{width:45px;height:45px}.film-placeholder p{font:400 .85rem/1.5 var(--display);text-transform:uppercase;letter-spacing:.13em}.film-caption{margin-top:13px;font:400 1.3rem/1.3 var(--script)}
+/* Horizontal scrolling film-credit style service strip. */
+.strip{border-bottom:1px solid var(--line);overflow:hidden;padding:18px 0}.ticker-window{overflow:hidden}.ticker-track{display:flex;width:max-content;animation:ticker 40s linear infinite}.ticker-group{display:flex;align-items:center;gap:25px;padding-right:25px;flex:none;white-space:nowrap}.ticker-group span{font:500 .95rem/1.3 var(--display);text-transform:uppercase;letter-spacing:.1em}.ticker-group .star{font-size:.75rem}.ticker-window:hover .ticker-track,.ticker-window:focus-within .ticker-track,.ticker-window.paused .ticker-track{animation-play-state:paused}.strip-row{display:flex;align-items:center;gap:12px;padding:0 18px}.ticker-window{flex:1;min-width:0}.ticker-toggle{flex:none;min-width:42px;min-height:42px;border:1px solid var(--line);background:transparent;color:var(--green);font-size:1.1rem}@keyframes ticker{to{transform:translateX(-50%)}}
+/* Recent work: drag the cream handle or use the arrow keys to reveal the after photo. */
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:30px}.section-head .eyebrow{margin-bottom:10px}.section-head>p{max-width:32ch;font-size:.93rem}.work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 24px}.project{min-width:0;border:1px solid var(--line);padding:13px}.compare{--reveal:50%;position:relative;isolation:isolate;aspect-ratio:4/3;overflow:hidden;background:#e5d7c4;color:var(--green);border:1px solid var(--line);user-select:none}.compare-layer{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}.compare-layer.before{background:#dfd2be}.compare-layer.after{background:#c3d5c7;clip-path:inset(0 0 0 var(--reveal))}.compare-layer img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}.photo-placeholder{font:500 .85rem/1.4 var(--display);letter-spacing:.06em;text-transform:uppercase;position:absolute;top:50%;transform:translate(-50%,-50%);text-align:center}.before .photo-placeholder{left:25%}.after .photo-placeholder{left:75%}.compare-label{position:absolute;top:10px;padding:4px 9px;background:var(--cream);color:var(--green);font:500 .8rem/1.3 var(--display);text-transform:uppercase;letter-spacing:.07em;z-index:2;pointer-events:none}.compare-label.left{left:10px}.compare-label.right{right:10px}.compare-divider{position:absolute;top:0;bottom:0;left:var(--reveal);width:2px;background:var(--cream);transform:translateX(-50%);z-index:3;pointer-events:none}.compare-handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border:1px solid var(--green);background:var(--cream);color:var(--green);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:bold 22px/1 var(--body);box-shadow:0 1px 8px #0003}.compare-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;z-index:4;cursor:ew-resize;touch-action:pan-y}.compare:focus-within{outline:3px solid var(--green);outline-offset:3px}.project-copy{padding:17px 7px 6px}.project-copy .eyebrow{font-size:.75rem;margin-bottom:5px}.project-copy h3{margin-bottom:12px}.testimonial{border-top:1px solid var(--line);padding-top:11px;font-size:.9rem}.testimonial .eyebrow{display:block;font-size:.72rem}.testimonial p{font-style:italic}
+/* About and contact */
+.about-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:clamp(28px,7vw,95px);align-items:start}.about-title{border-top:1px solid var(--light-line);padding-top:20px}.about-title .eyebrow{margin-bottom:12px}.about-copy p+p{margin-top:17px}.contact{text-align:center;border-top:1px solid var(--light-line);padding-top:54px}.contact .wrap{border:1px solid var(--light-line);padding:44px 20px}.contact h2{margin-bottom:22px}.contact-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.contact-details{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px;margin-top:20px;font-size:.95rem;overflow-wrap:anywhere}.contact-details a{text-underline-offset:4px}.pending{opacity:.72;cursor:default}.pending:hover{background:transparent!important;color:inherit!important}footer{border-top:1px solid var(--light-line);padding:22px 0}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:15px;font:400 .85rem/1.4 var(--display)}
+/* Paintbrush cycles all coloured sections, including the sticky header and footer. */
+.paint-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:9px 13px;margin-top:20px}.paint-trigger{display:inline-flex;align-items:center;gap:8px;min-height:44px;border:1px solid currentColor;background:transparent;color:inherit;padding:7px 12px;font:500 .83rem/1.3 var(--display);letter-spacing:.04em;text-transform:uppercase}.paint-trigger:hover{background:var(--cream);color:var(--paint)}.paint-trigger svg{width:27px;height:27px;transform:rotate(-12deg);transition:transform .2s}.paint-trigger:hover svg{transform:rotate(8deg)}.paint-current{font:400 .8rem/1.4 var(--display)}.paint-reset{border:0;background:transparent;color:inherit;text-decoration:underline;text-underline-offset:3px;font-size:.8rem;padding:8px}
+@media(max-width:760px){:root{--header-height:68px}.wrap{width:calc(100% - 32px)}section{padding:48px 0}.header-inner{min-height:68px;gap:10px}.brand{width:135px}.brand img{height:46px}.nav{gap:10px}.nav>a:not(.button){display:none}.nav .button{font-size:.83rem;min-height:40px;padding:8px 12px}.hero{padding:22px 0 30px}.hero-frame{grid-template-columns:1fr;gap:28px;padding:25px 17px}.hero-logo{max-width:320px;margin:17px 0 20px}.hero-logo img{max-height:205px}.hero-art{max-width:500px;margin:auto}.section-head{display:block;margin-bottom:23px}.section-head>p{margin-top:10px}.work-grid{grid-template-columns:1fr;gap:22px}.project{padding:10px}.about-grid{grid-template-columns:1fr;gap:23px}.contact .wrap{padding:32px 15px}.contact-actions .button{width:100%;max-width:300px}.footer-inner{flex-wrap:wrap}.ticker-group{gap:18px;padding-right:18px}.ticker-group span{font-size:.83rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}.ticker-track{animation:none}.ticker-window{overflow-x:auto}.ticker-group[aria-hidden=true]{display:none}.ticker-toggle{display:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header>
-  <div class="wrap header-inner">
-    <a class="brand" href="#top" aria-label="Final Cut Decorating home">
-      <!-- Your actual logo, uploaded to the same repository folder. -->
-      <img src="./logo.png" alt="Final Cut Decorating" onerror="this.hidden=true;document.getElementById('logo-fallback').hidden=false;">
-      <span id="logo-fallback" hidden><span class="brand-name">Final Cut</span><span class="brand-small">Decorating</span></span>
-    </a>
-    <nav class="nav" aria-label="Main navigation"><a href="#services">Services</a><a href="#about">About</a><a href="#work">Portfolio</a><a class="nav-cta" href="#contact">Contact</a></nav>
-  </div>
-</header>
+<header class="painted"><div class="wrap header-inner">
+<a class="brand" href="#top" aria-label="Final Cut Decorating home"><img src="./logo.png" alt="Final Cut Decorating" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="fallback-logo" hidden><strong>Final Cut</strong><small>Decorating</small></span></a>
+<nav class="nav" aria-label="Main navigation"><a href="#work">Recent work</a><a href="#about">About</a><a class="button light" href="#contact">Contact <span aria-hidden="true">↗</span></a></nav>
+</div></header>
 <main id="main">
-  <section class="hero" id="top">
-    <div class="wrap hero-frame">
-      <div class="hero-copy">
-        <p class="eyebrow">[Business tagline or location] <span data-area></span></p>
-        <h1>Your main<br><em>headline here.</em></h1>
-        <p>[A short introduction to the business and the work you do. Add one or two sentences here.]</p>
-        <a class="button light" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
-        <div class="paint-tools" id="paint-tools" hidden>
-          <button class="paint-trigger" id="paint-trigger" type="button" aria-label="Change the website paint colour">
-            <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M8 4h20v12H8zM8 12h20M10 16v4c0 2 2 4 5 4h6c3 0 5-2 5-4v-4M16 24v7a2 2 0 0 0 4 0v-7M13 4v6M18 4v4M23 4v6"/>
-            </svg>
-            Change the paint
-          </button>
-          <span class="paint-current" role="status" aria-live="polite"><span class="paint-chip" aria-hidden="true"></span><span id="paint-name">Final Cut Green</span></span>
-          <button class="paint-reset" id="paint-reset" type="button" hidden>Reset</button>
-        </div>
-      </div>
-      <div class="hero-art">
-        <!-- To add a photo, replace the span below with <img src="hero.jpg" alt="Describe your project"> -->
-        <div class="hero-photo"><span class="photo-label">[Main image placeholder]</span></div>
-        <span class="art-caption">[Image caption or tagline]</span>
-      </div>
-    </div>
-  </section>
-  <div class="strip"><div class="wrap strip-inner"><span>Key point one</span><span class="star" aria-hidden="true">✦</span><span>Key point two</span><span class="star" aria-hidden="true">✦</span><span>Key point three</span></div></div>
-  <!-- EDIT SERVICES: remove or amend any service you do not offer. -->
-  <section id="services"><div class="wrap">
-    <div class="section-head"><div><p class="eyebrow">01 / The services</p><h2>Our services.</h2></div><p>[A brief introduction to your services.]</p></div>
-    <div class="services-grid">
-      <article class="service"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="31" height="13" rx="2"/><path d="M36 10H42V23H23V29M20 29H26V43H20z"/></svg><h3>Service one</h3><p>[A short description of your first service.]</p></article>
-      <article class="service"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H37V43H9zM14 10H32V23H14zM14 28H32V38H14zM34 25H36"/></svg><h3>Service two</h3><p>[A short description of your second service.]</p></article>
-      <article class="service"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M7 8H37V32C37 37 34 40 29 40H14C10 40 7 37 7 33zM37 8C44 8 44 16 37 16M7 32H30C25 32 25 40 29 40M13 13L30 28M13 22L23 31M23 13L31 20"/></svg><h3>Service three</h3><p>[A short description of your third service.]</p></article>
-    </div>
-  </div></section>
-  <section class="about" id="about"><div class="wrap about-grid">
-    <div class="about-card"><span class="eyebrow">[Small heading]</span><strong>Your tagline<br>goes here.</strong><span>[Supporting text]</span></div>
-    <div class="about-copy"><p class="eyebrow">02 / About</p><h2>About the business.</h2><p>[Introduce yourself and your business here. Include your background, experience and the areas you cover.]</p><p>[Add a second paragraph about your approach to the work.]</p></div>
-  </div></section>
-  <!-- EDIT GALLERY: replace each .work-photo block with an image, for example
-       <div class="work-photo"><img src="images/project-1.jpg" alt="Describe the actual finished room" loading="lazy"></div>
-       Then change the captions and remove the .work-note paragraph. -->
-  <section id="work"><div class="wrap">
-    <div class="section-head"><div><p class="eyebrow">03 / The portfolio</p><h2>Recent work.</h2></div><p>[Introduce your portfolio or recent projects here.]</p></div>
-    <div class="work-grid">
-      <figure class="work-item"><div class="work-photo"><span class="photo-label">[Image placeholder]</span></div><figcaption>[Project one]</figcaption></figure>
-      <figure class="work-item"><div class="work-photo"><span class="photo-label">[Image placeholder]</span></div><figcaption>[Project two]</figcaption></figure>
-      <figure class="work-item"><div class="work-photo"><span class="photo-label">[Image placeholder]</span></div><figcaption>[Project three]</figcaption></figure>
-    </div>
-    <p class="work-note">[Replace these placeholders with your project photographs.]</p>
-  </div></section>
-  <section class="contact" id="contact"><div class="wrap"><p class="eyebrow">04 / Get in touch</p><h2>Get in touch.</h2><p>[Add a short message inviting customers to contact you here.]</p><div class="contact-actions" id="contact-actions" hidden></div><div class="contact-details" id="contact-details"></div><p class="setup-note" id="setup-note">[Phone number] · [Email address] · [Social media]</p></div></section>
+<section class="hero painted" id="top"><div class="wrap hero-frame">
+<div class="hero-copy"><p class="eyebrow">North East Based Painter Decorator</p>
+<h1 class="hero-logo"><img src="./logo.png" alt="Final Cut Decorating" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="fallback-logo" hidden><strong>Final Cut</strong><small>Decorating</small></span></h1>
+<p>With over 10 years' experience, I take pride in delivering high-quality interior and exterior decorating, with attention to detail and transparent pricing.</p>
+<a class="button light" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+<div class="paint-tools" id="paint-tools" hidden><button class="paint-trigger" id="paint-trigger" type="button" aria-label="Change the website paint colour"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h20v12H8zM8 12h20M10 16v4c0 2 2 4 5 4h6c3 0 5-2 5-4v-4M16 24v7a2 2 0 0 0 4 0v-7M13 4v6M18 4v4M23 4v6"/></svg>Change the paint</button><span class="paint-current" id="paint-name" role="status">Final Cut Green</span><button class="paint-reset" id="paint-reset" type="button" hidden>Reset</button></div>
+</div>
+<figure class="hero-art"><div class="film-frame"><div class="film-placeholder" id="film-placeholder"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M6 19h36v23H6zM6 13L39 5l3 10-36 8zM15 11l7 8M28 8l7 8M6 27h36"/><path d="m21 30 9 5-9 5z"/></svg><p>Short film coming soon</p></div>
+<!-- Upload short-film.mp4 alongside index.html when the original film is ready. -->
+<video id="short-film" controls playsinline preload="metadata" aria-label="A short film by Ruaridh Sheppard" hidden></video></div><figcaption class="film-caption">A short film (by me)</figcaption></figure>
+</div></section>
+<div class="strip" aria-label="Decorating services"><div class="strip-row"><div class="ticker-window" id="ticker-window"><div class="ticker-track" id="ticker-track"><div class="ticker-group" id="ticker-group">
+<span>Interior</span><span class="star" aria-hidden="true">✦</span><span>Exterior</span><span class="star" aria-hidden="true">✦</span><span>Domestic</span><span class="star" aria-hidden="true">✦</span><span>Commercial</span><span class="star" aria-hidden="true">✦</span><span>Traditional roller and brush</span><span class="star" aria-hidden="true">✦</span><span>Panelling</span><span class="star" aria-hidden="true">✦</span><span>Woodwork</span><span class="star" aria-hidden="true">✦</span><span>Damp repairs</span><span class="star" aria-hidden="true">✦</span><span>Wallpapering and removal</span><span class="star" aria-hidden="true">✦</span>
+</div></div></div><button type="button" class="ticker-toggle" id="ticker-toggle" aria-label="Pause scrolling services" aria-pressed="false">Ⅱ</button></div></div>
+<section id="work"><div class="wrap"><div class="section-head"><div><p class="eyebrow">01 / The portfolio</p><h2>Recent work.</h2></div><p>Drag or swipe the slider on each project to see the before and after.</p></div><div class="work-grid">
+<article class="project"><div class="compare" style="--reveal:50%">
+<div class="compare-layer before"><span class="photo-placeholder">Before photo</span><img src="./interior-before.jpg" alt="Orange bathroom before decorating" loading="lazy" onerror="this.hidden=true"></div>
+<div class="compare-layer after"><span class="photo-placeholder">After photo</span><img src="./interior-after.jpg" alt="Orange bathroom after decorating" loading="lazy" onerror="this.hidden=true"></div>
+<span class="compare-label left" aria-hidden="true">Before</span><span class="compare-label right" aria-hidden="true">After</span><div class="compare-divider" aria-hidden="true"><span class="compare-handle">↔</span></div>
+<input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: Orange bathroom" aria-valuetext="50% before, 50% after"></div>
+<div class="project-copy"><p class="eyebrow">Interior</p><h3>Orange bathroom</h3><div class="testimonial"><span class="eyebrow">Testimonial</span><p>[Client testimonial to add]</p></div></div></article>
+<article class="project"><div class="compare" style="--reveal:50%">
+<div class="compare-layer before"><span class="photo-placeholder">Before photo</span><img src="./exterior-before.jpg" alt="Exterior house painting before decorating" loading="lazy" onerror="this.hidden=true"></div>
+<div class="compare-layer after"><span class="photo-placeholder">After photo</span><img src="./exterior-after.jpg" alt="Exterior house painting after decorating" loading="lazy" onerror="this.hidden=true"></div>
+<span class="compare-label left" aria-hidden="true">Before</span><span class="compare-label right" aria-hidden="true">After</span><div class="compare-divider" aria-hidden="true"><span class="compare-handle">↔</span></div>
+<input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: Exterior house painting" aria-valuetext="50% before, 50% after"></div>
+<div class="project-copy"><p class="eyebrow">Exterior</p><h3>Exterior house painting</h3><div class="testimonial"><span class="eyebrow">Testimonial</span><p>[Client testimonial to add]</p></div></div></article>
+<article class="project"><div class="compare" style="--reveal:50%">
+<div class="compare-layer before"><span class="photo-placeholder">Before photo</span><img src="./panelling-before.jpg" alt="Pink staircase panelling, Gosforth before decorating" loading="lazy" onerror="this.hidden=true"></div>
+<div class="compare-layer after"><span class="photo-placeholder">After photo</span><img src="./panelling-after.jpg" alt="Pink staircase panelling, Gosforth after decorating" loading="lazy" onerror="this.hidden=true"></div>
+<span class="compare-label left" aria-hidden="true">Before</span><span class="compare-label right" aria-hidden="true">After</span><div class="compare-divider" aria-hidden="true"><span class="compare-handle">↔</span></div>
+<input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: Pink staircase panelling, Gosforth" aria-valuetext="50% before, 50% after"></div>
+<div class="project-copy"><p class="eyebrow">Panelling</p><h3>Pink staircase panelling, Gosforth</h3><div class="testimonial"><span class="eyebrow">Testimonial</span><p>[Client testimonial to add]</p></div></div></article>
+<article class="project"><div class="compare" style="--reveal:50%">
+<div class="compare-layer before"><span class="photo-placeholder">Before photo</span><img src="./woodwork-before.jpg" alt="Blue exterior woodwork before decorating" loading="lazy" onerror="this.hidden=true"></div>
+<div class="compare-layer after"><span class="photo-placeholder">After photo</span><img src="./woodwork-after.jpg" alt="Blue exterior woodwork after decorating" loading="lazy" onerror="this.hidden=true"></div>
+<span class="compare-label left" aria-hidden="true">Before</span><span class="compare-label right" aria-hidden="true">After</span><div class="compare-divider" aria-hidden="true"><span class="compare-handle">↔</span></div>
+<input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: Blue exterior woodwork" aria-valuetext="50% before, 50% after"></div>
+<div class="project-copy"><p class="eyebrow">Woodwork</p><h3>Blue exterior woodwork</h3><div class="testimonial"><span class="eyebrow">Testimonial</span><p>[Client testimonial to add]</p></div></div></article>
+<article class="project"><div class="compare" style="--reveal:50%">
+<div class="compare-layer before"><span class="photo-placeholder">Before photo</span><img src="./damp-before.jpg" alt="Damp repair and redecoration before decorating" loading="lazy" onerror="this.hidden=true"></div>
+<div class="compare-layer after"><span class="photo-placeholder">After photo</span><img src="./damp-after.jpg" alt="Damp repair and redecoration after decorating" loading="lazy" onerror="this.hidden=true"></div>
+<span class="compare-label left" aria-hidden="true">Before</span><span class="compare-label right" aria-hidden="true">After</span><div class="compare-divider" aria-hidden="true"><span class="compare-handle">↔</span></div>
+<input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: Damp repair and redecoration" aria-valuetext="50% before, 50% after"></div>
+<div class="project-copy"><p class="eyebrow">Damp repairs</p><h3>Damp repair and redecoration</h3><div class="testimonial"><span class="eyebrow">Testimonial</span><p>[Client testimonial to add]</p></div></div></article>
+<article class="project"><div class="compare" style="--reveal:50%">
+<div class="compare-layer before"><span class="photo-placeholder">Before photo</span><img src="./wallpaper-before.jpg" alt="Kitchen wallpapering before decorating" loading="lazy" onerror="this.hidden=true"></div>
+<div class="compare-layer after"><span class="photo-placeholder">After photo</span><img src="./wallpaper-after.jpg" alt="Kitchen wallpapering after decorating" loading="lazy" onerror="this.hidden=true"></div>
+<span class="compare-label left" aria-hidden="true">Before</span><span class="compare-label right" aria-hidden="true">After</span><div class="compare-divider" aria-hidden="true"><span class="compare-handle">↔</span></div>
+<input class="compare-range" type="range" min="0" max="100" value="50" aria-label="Compare before and after: Kitchen wallpapering" aria-valuetext="50% before, 50% after"></div>
+<div class="project-copy"><p class="eyebrow">Wallpapering</p><h3>Kitchen wallpapering</h3><div class="testimonial"><span class="eyebrow">Testimonial</span><p>[Client testimonial to add]</p></div></div></article>
+</div></div></section>
+<section class="about painted" id="about"><div class="wrap about-grid"><div class="about-title"><p class="eyebrow">02 / Meet the decorator</p><h2>About the business.</h2></div><div class="about-copy">
+<p>Hi! I’m Ruaridh Sheppard, and I’ve worked as a painter and decorator since 2016. Originally from Reading, I moved up to the North East after I fell in love with a Geordie lass, and then this beautiful part of the world. I trained as an apprentice alongside an established and highly acclaimed decorating company down south, before going on to start and develop my own business up here. In my free time, I love film (and filmmaking), hiking and playing rugby.</p>
+<p>Redecorating can be an overwhelming and stressful task. The part of this job that I enjoy the most is collaborating with you to bring your ideas to life. So please, even if you haven’t got a finalised plan, get in touch.</p>
+</div></div></section>
+<section class="contact painted" id="contact"><div class="wrap"><p class="eyebrow">03 / Contact</p><h2>Get in touch.</h2><div class="contact-actions"><a class="button light" href="mailto:hello@finalcutdecorating.co.uk">Email me <span aria-hidden="true">↗</span></a><a class="button outline" href="https://www.instagram.com/finalcutdecorating/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a><a class="button outline" id="whatsapp-link" hidden>WhatsApp <span aria-hidden="true">↗</span></a><span class="button outline pending" id="whatsapp-placeholder">WhatsApp (coming soon)</span></div><div class="contact-details"><a href="mailto:hello@finalcutdecorating.co.uk">hello@finalcutdecorating.co.uk</a><a href="https://www.instagram.com/finalcutdecorating/" target="_blank" rel="noopener noreferrer">@finalcutdecorating</a></div></div></section>
 </main>
-<footer><div class="wrap footer-inner"><span>© <span id="year">2026</span> Final Cut Decorating</span><a href="#top">Back to top ↑</a></div></footer>
+<footer class="painted"><div class="wrap footer-inner"><span>© <span id="year">2026</span> Final Cut Decorating</span><a href="#top">Back to top ↑</a></div></footer>
 <script>
-  // ==========================================================
-  // EDIT THESE FOUR VALUES BEFORE PUBLISHING. Leave unused blank.
-  // Phone: use +44 followed by the number without its initial 0.
-  // Instagram: paste the full https://www.instagram.com/... URL.
-  // ==========================================================
-  const BUSINESS = {
-    phone: '',
-    email: '',
-    instagram: '',
-    area: ''
-  };
-  const actions = document.getElementById('contact-actions');
-  const details = document.getElementById('contact-details');
-  function addLink(parent, label, href, className){const link=document.createElement('a');link.textContent=label;link.href=href;if(className)link.className=className;parent.appendChild(link);}
-  if(BUSINESS.phone.trim()){
-    const number=BUSINESS.phone.replace(/[^+\d]/g,'');
-    addLink(actions,'Call for a quote','tel:'+number,'button light');
-    addLink(actions,'WhatsApp','https://wa.me/'+number.replace(/^\+/,''),'button outline');
-    addLink(details,BUSINESS.phone,'tel:'+number);
-  }
-  if(BUSINESS.email.trim()){
-    addLink(actions,'Email for a quote','mailto:'+BUSINESS.email+'?subject='+encodeURIComponent('Decorating quote enquiry'),BUSINESS.phone?'button outline':'button light');
-    addLink(details,BUSINESS.email,'mailto:'+BUSINESS.email);
-  }
-  if(BUSINESS.instagram.trim() && /^https:\/\//i.test(BUSINESS.instagram))addLink(actions,'Instagram',BUSINESS.instagram,'button outline');
-  actions.hidden=!actions.children.length;
-  if(actions.children.length)document.getElementById('setup-note').hidden=true;
-  if(BUSINESS.area.trim())document.querySelectorAll('[data-area]').forEach(el=>el.textContent=' / '+BUSINESS.area);
-  document.getElementById('year').textContent=new Date().getFullYear();
-
-  // PAINT COLOURS: edit or add colours here. Use dark shades for cream text.
-  const PAINT_COLOURS = [
-    {name: 'Final Cut Green', hex: '#116F59'},
-    {name: 'Burnt Terracotta', hex: '#9A4836'},
-    {name: 'Midnight Blue', hex: '#304C68'},
-    {name: 'Vintage Olive', hex: '#53613C'},
-    {name: 'Dusty Plum', hex: '#74475F'}
-  ];
-  let paintIndex = 0;
-  const paintButton = document.getElementById('paint-trigger');
-  const resetButton = document.getElementById('paint-reset');
-  function applyPaint(index) {
-    paintIndex = index;
-    const paint = PAINT_COLOURS[paintIndex];
-    document.documentElement.style.setProperty('--paint', paint.hex);
-    document.getElementById('paint-name').textContent = paint.name;
-    resetButton.hidden = paintIndex === 0;
-    const theme = document.querySelector('meta[name="theme-color"]');
-    if (theme) theme.content = paint.hex;
-  }
-  paintButton.addEventListener('click', () => applyPaint((paintIndex + 1) % PAINT_COLOURS.length));
-  resetButton.addEventListener('click', () => { applyPaint(0); paintButton.focus(); });
-  document.getElementById('paint-tools').hidden = false;
+// EDIT THESE SETTINGS WHEN THE REMAINING CONTENT IS READY.
+const BUSINESS = {
+  whatsapp: '', // Paste the full WhatsApp link, e.g. https://wa.me/447000000000
+  film: './short-film.mp4' // Upload this file beside index.html; set to '' to keep the placeholder only.
+};
+if (/^https:\/\/wa\.me\/\d+(?:\?.*)?$/.test(BUSINESS.whatsapp.trim())) {
+  const link = document.getElementById('whatsapp-link');
+  link.href = BUSINESS.whatsapp.trim(); link.target = '_blank'; link.rel = 'noopener noreferrer'; link.hidden = false;
+  document.getElementById('whatsapp-placeholder').hidden = true;
+}
+const film = document.getElementById('short-film');
+const filmPlaceholder = document.getElementById('film-placeholder');
+film.addEventListener('loadedmetadata', () => { film.hidden = false; filmPlaceholder.hidden = true; });
+film.addEventListener('error', () => { film.hidden = true; filmPlaceholder.hidden = false; });
+if (BUSINESS.film) film.src = BUSINESS.film;
+document.getElementById('year').textContent = new Date().getFullYear();
+// Keep sticky navigation from covering anchor destinations, even if its height changes.
+const header = document.querySelector('header');
+function measureHeader(){document.documentElement.style.setProperty('--header-height', header.offsetHeight+'px');}
+measureHeader(); if ('ResizeObserver' in window) new ResizeObserver(measureHeader).observe(header);
+// Two identical sets of credits create a seamless scrolling strip.
+const ticker = document.getElementById('ticker-window');
+const tickerTrack = document.getElementById('ticker-track');
+const tickerGroup = document.getElementById('ticker-group');
+const duplicate = tickerGroup.cloneNode(true); duplicate.removeAttribute('id'); duplicate.setAttribute('aria-hidden','true'); tickerTrack.appendChild(duplicate);
+const tickerToggle = document.getElementById('ticker-toggle');
+tickerToggle.addEventListener('click', () => {
+ const paused = ticker.classList.toggle('paused'); tickerToggle.setAttribute('aria-pressed', String(paused)); tickerToggle.setAttribute('aria-label', paused?'Resume scrolling services':'Pause scrolling services'); tickerToggle.textContent=paused?'▶':'Ⅱ';
+});
+// Each project has its own independent, keyboard and touch accessible comparison.
+document.querySelectorAll('.compare-range').forEach(range => {
+ function reveal(){const value=Number(range.value);range.parentElement.style.setProperty('--reveal',value+'%');range.setAttribute('aria-valuetext',value+'% before, '+(100-value)+'% after');}
+ range.addEventListener('input',reveal); reveal();
+});
+// Change the paint across the whole green part of the site.
+const PAINT_COLOURS = [
+ {name:'Final Cut Green',hex:'#116F59'},
+ {name:'Burnt Terracotta',hex:'#9A4836'},
+ {name:'Midnight Blue',hex:'#304C68'},
+ {name:'Vintage Olive',hex:'#53613C'},
+ {name:'Dusty Plum',hex:'#74475F'}
+];
+let paintIndex=0;
+const paintButton=document.getElementById('paint-trigger'),resetButton=document.getElementById('paint-reset');
+function applyPaint(index){paintIndex=index;const paint=PAINT_COLOURS[index];document.documentElement.style.setProperty('--paint',paint.hex);document.getElementById('paint-name').textContent=paint.name;resetButton.hidden=index===0;document.querySelector('meta[name="theme-color"]').content=paint.hex;}
+paintButton.addEventListener('click',()=>applyPaint((paintIndex+1)%PAINT_COLOURS.length));
+resetButton.addEventListener('click',()=>{applyPaint(0);paintButton.focus();});
+document.getElementById('paint-tools').hidden=false;
 </script>
 </body>
 </html>

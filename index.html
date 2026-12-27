@@ -15,6 +15,7 @@
     :root {
       --cream: #FFEEDC;
       --green: #116F59;
+      --paint: #116F59; /* Interactive paint colour; brand green stays fixed. */
       --script: 'Oleo Script', Georgia, serif;
       --display: 'Oswald', 'Arial Narrow', Arial, sans-serif;
       --body: Arial, Helvetica, sans-serif;
@@ -56,7 +57,7 @@
     .nav .nav-cta { border: 1px solid var(--cream); padding: 10px 17px; }
 
     /* HERO: full-width green, cream type and an editable photograph space */
-    .hero { background: var(--green); color: var(--cream); padding: 48px 0 68px; }
+    .hero { background: var(--paint); color: var(--cream); padding: 48px 0 68px; }
     .hero-frame { border: 1px solid var(--light-line); padding: clamp(28px, 5.5vw, 66px); display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 45px; min-height: 440px; }
     .hero h1 { font-size: clamp(3.2rem, 7vw, 6rem); margin: 20px 0 23px; }
     .hero h1 em { font-style: normal; }
@@ -82,7 +83,7 @@
     .service p { font-size: .94rem; }
 
     /* GREEN ABOUT SECTION */
-    .about { background: var(--green); color: var(--cream); }
+    .about { background: var(--paint); color: var(--cream); }
     .about-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(28px, 7vw, 90px); align-items: center; }
     .about-card { border: 1px solid var(--cream); outline: 1px solid var(--light-line); outline-offset: -8px; padding: 35px 20px; min-height: 275px; display: grid; align-content: center; justify-items: center; text-align: center; }
     .about-card .eyebrow { margin-bottom: 15px; }
@@ -100,7 +101,7 @@
     .work-note { font-size: .82rem; margin-top: 14px; }
 
     /* GREEN CONTACT AND FOOTER */
-    .contact { background: var(--green); color: var(--cream); text-align: center; }
+    .contact { background: var(--paint); color: var(--cream); text-align: center; }
     .contact .wrap { border: 1px solid var(--light-line); padding: 50px 25px; }
     .contact .eyebrow { margin-bottom: 12px; }
     .contact h2 { margin-bottom: 18px; }
@@ -110,9 +111,26 @@
     .contact-details:empty { display: none; }
     .contact-details a { text-underline-offset: 3px; }
     .setup-note { font-size: .85rem; margin-top: 20px !important; }
-    footer { background: var(--green); color: var(--cream); border-top: 1px solid var(--light-line); padding: 22px 0; }
+    footer { background: var(--paint); color: var(--cream); border-top: 1px solid var(--light-line); padding: 22px 0; }
     .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 15px; font: 400 .85rem/1.4 var(--display); }
     .footer-inner a { text-underline-offset: 4px; }
+
+    /* INTERACTIVE PAINTBRUSH */
+    .hero, .about, .contact, footer { transition: background-color .55s ease; }
+    .hero .button.light, .contact .button.light { color: var(--paint); }
+    .hero .button.light:hover, .contact .button.light:hover { background: var(--paint); color: var(--cream); }
+    .contact .button.outline:hover { color: var(--paint); }
+    .paint-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 22px; }
+    .paint-trigger { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; border: 1px solid currentColor; background: transparent; color: inherit; padding: 9px 14px; cursor: pointer; font: 500 .86rem/1.25 var(--display); letter-spacing: .04em; text-transform: uppercase; }
+    .paint-trigger:hover { background: var(--cream); color: var(--paint); }
+    .paint-trigger:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+    .paint-trigger svg { width: 29px; height: 29px; flex-shrink: 0; transform: rotate(-12deg); transition: transform .2s; }
+    .paint-trigger:hover svg { transform: rotate(8deg); }
+    .paint-trigger:active svg { transform: rotate(-28deg); }
+    .paint-current { display: inline-flex; gap: 7px; align-items: center; font: 400 .8rem/1.4 var(--display); }
+    .paint-chip { width: 15px; height: 15px; border: 1px solid var(--cream); border-radius: 50%; background: var(--paint); flex-shrink: 0; }
+    .paint-reset { background: transparent; border: 0; color: inherit; padding: 7px 0; cursor: pointer; font: inherit; font-size: .78rem; text-decoration: underline; text-underline-offset: 3px; }
+    .paint-reset:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 
     /* MOBILE */
     @media (max-width: 760px) {
@@ -169,6 +187,16 @@
         <h1>Your main<br><em>headline here.</em></h1>
         <p>[A short introduction to the business and the work you do. Add one or two sentences here.]</p>
         <a class="button light" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+        <div class="paint-tools" id="paint-tools" hidden>
+          <button class="paint-trigger" id="paint-trigger" type="button" aria-label="Change the website paint colour">
+            <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 4h20v12H8zM8 12h20M10 16v4c0 2 2 4 5 4h6c3 0 5-2 5-4v-4M16 24v7a2 2 0 0 0 4 0v-7M13 4v6M18 4v4M23 4v6"/>
+            </svg>
+            Change the paint
+          </button>
+          <span class="paint-current" role="status" aria-live="polite"><span class="paint-chip" aria-hidden="true"></span><span id="paint-name">Final Cut Green</span></span>
+          <button class="paint-reset" id="paint-reset" type="button" hidden>Reset</button>
+        </div>
       </div>
       <div class="hero-art">
         <!-- To add a photo, replace the span below with <img src="hero.jpg" alt="Describe your project"> -->
@@ -236,6 +264,30 @@
   if(actions.children.length)document.getElementById('setup-note').hidden=true;
   if(BUSINESS.area.trim())document.querySelectorAll('[data-area]').forEach(el=>el.textContent=' / '+BUSINESS.area);
   document.getElementById('year').textContent=new Date().getFullYear();
+
+  // PAINT COLOURS: edit or add colours here. Use dark shades for cream text.
+  const PAINT_COLOURS = [
+    {name: 'Final Cut Green', hex: '#116F59'},
+    {name: 'Burnt Terracotta', hex: '#9A4836'},
+    {name: 'Midnight Blue', hex: '#304C68'},
+    {name: 'Vintage Olive', hex: '#53613C'},
+    {name: 'Dusty Plum', hex: '#74475F'}
+  ];
+  let paintIndex = 0;
+  const paintButton = document.getElementById('paint-trigger');
+  const resetButton = document.getElementById('paint-reset');
+  function applyPaint(index) {
+    paintIndex = index;
+    const paint = PAINT_COLOURS[paintIndex];
+    document.documentElement.style.setProperty('--paint', paint.hex);
+    document.getElementById('paint-name').textContent = paint.name;
+    resetButton.hidden = paintIndex === 0;
+    const theme = document.querySelector('meta[name="theme-color"]');
+    if (theme) theme.content = paint.hex;
+  }
+  paintButton.addEventListener('click', () => applyPaint((paintIndex + 1) % PAINT_COLOURS.length));
+  resetButton.addEventListener('click', () => { applyPaint(0); paintButton.focus(); });
+  document.getElementById('paint-tools').hidden = false;
 </script>
 </body>
 </html>
